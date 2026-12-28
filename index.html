@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Přímé lety k moři 2027 | KTW &amp; KRK → Itálie, Řecko &amp; Španělsko</title>
-  <meta name="description" content="Přímé nízkonákladové lety (Ryanair, Wizz Air) z Katowic a Krakova do jižní Itálie, Řecka a Španělska v červnu, červenci, srpnu a září 2027. Pouze odlety 10:00–17:00, bez hlavních měst.">
+  <title>Přímé lety k moři 2027 | KTW, KRK, BRQ &amp; OSR → Itálie, Řecko &amp; Španělsko</title>
+  <meta name="description" content="Přímé lety (Ryanair, Wizz Air, Smartwings) z Katowic, Krakova, Brna a Ostravy do jižní Itálie, Řecka a Španělska v červnu až září 2027. Pouze odlety 10:00–17:00, bez hlavních měst.">
   <meta name="theme-color" content="#0F2537">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Přímé lety k moři 2027 (KTW &amp; KRK)">
-  <meta property="og:description" content="37 přímých linek Ryanair a Wizz Air do jižní Itálie, Řecka a Španělska (červen–září 2027). Odlety striktně 10:00–17:00, bez Říma, Atén a Madridu.">
+  <meta property="og:title" content="Přímé lety k moři 2027 (KTW, KRK, BRQ &amp; OSR)">
+  <meta property="og:description" content="45 přímých linek Ryanair, Wizz Air a Smartwings do jižní Itálie, Řecka a Španělska (červen–září 2027). Odlety striktně 10:00–17:00, bez Říma, Atén a Madridu.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2537'/%3E%3Cpath d='M50 18L14 31l13 5 4 13 7-9 10 6 2-28z' fill='%23F4B942'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -36,6 +36,8 @@
       --ryanair-bg: #EEF3FC;
       --wizz: #B50073;
       --wizz-bg: #FCEBF6;
+      --smartwings: #C84B14;
+      --smartwings-bg: #FFF1EB;
       --price: #0E6B47;
       --price-bg: #ECF8F2;
       --radius-lg: 18px;
@@ -490,6 +492,19 @@
       background: var(--wizz);
     }
 
+    .carrier-pill.smartwings {
+      background: var(--smartwings-bg);
+      color: var(--smartwings);
+    }
+
+    .carrier-pill.smartwings::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--smartwings);
+    }
+
     .flight-no {
       font-size: 11px;
       color: var(--ink-muted);
@@ -881,12 +896,12 @@
       <div class="hero-kicker">Letní letový řád 2027 · Přímé lety</div>
       <h1>Jižní Itálie, Řecko &amp; Španělsko 2027</h1>
       <p class="hero-sub">
-        Přehled přímých nízkonákladových linek z Katowic (KTW) a Krakova (KRK) s denním odletem bez brzkého vstávání a nočních příletů.
+        Přehled přímých letů z Katowic (KTW), Krakova (KRK), Brna (BRQ) a Ostravy (OSR) s denním odletem bez brzkého vstávání a nočních příletů.
       </p>
       <div class="criteria-row" aria-label="Kritéria výběru">
         <span class="criteria-pill">Odlet <strong>10:00–17:00</strong></span>
         <span class="criteria-pill"><strong>Červen – Září</strong> 2027</span>
-        <span class="criteria-pill"><strong>Ryanair</strong> &amp; <strong>Wizz Air</strong></span>
+        <span class="criteria-pill"><span><strong>Ryanair</strong>, <strong>Wizz Air</strong> &amp; <strong>Smartwings</strong></span></span>
         <span class="criteria-pill">Bez hlavních měst</span>
       </div>
     </div>
@@ -901,6 +916,8 @@
             <button type="button" class="pill-btn" data-filter="airport" data-value="all" aria-pressed="true">Vše</button>
             <button type="button" class="pill-btn" data-filter="airport" data-value="KTW" aria-pressed="false">Katowice (KTW)</button>
             <button type="button" class="pill-btn" data-filter="airport" data-value="KRK" aria-pressed="false">Krakov (KRK)</button>
+            <button type="button" class="pill-btn" data-filter="airport" data-value="BRQ" aria-pressed="false">Brno (BRQ)</button>
+            <button type="button" class="pill-btn" data-filter="airport" data-value="OSR" aria-pressed="false">Ostrava (OSR)</button>
           </div>
         </div>
 
@@ -944,7 +961,7 @@
     <div id="flightContainer"></div>
 
     <details class="excluded-box">
-      <summary>Vyřazené linky (mimo okno 10:00–17:00, mimo léto nebo hlavní města)</summary>
+      <summary>Vyřazené linky (mimo okno 10:00–17:00, severní Itálie nebo hlavní města)</summary>
       <ul class="excluded-list">
         <li><strong>KTW → Korfu (CFU)</strong>, Wizz Air (W6 1023) — odlet pouze v 05:45 (mimo okno 10:00–17:00).</li>
         <li><strong>KTW → Heraklion (HER)</strong>, Corendon (XR 3203) — odlet v 18:45 (mimo okno).</li>
@@ -957,6 +974,10 @@
         <li><strong>KRK → Bilbao (BIO)</strong>, Wizz Air — odlet v 06:15 (mimo okno).</li>
         <li><strong>KRK → Karpathos (AOK)</strong>, Ryanair — nová linka od 2. 6. 2027, odlet v 08:20 (mimo okno).</li>
         <li><strong>KRK → Heraklion (HER)</strong> a <strong>Rhodos (RHO)</strong>, Wizz Air — odlety v 05:35 (mimo okno).</li>
+        <li><strong>BRQ → Milán Bergamo (BGY)</strong> a <strong>Malpensa (MXP)</strong> — severní Itálie (mimo cílovou oblast jižní Itálie).</li>
+        <li><strong>BRQ → Rhodos (RHO)</strong> 19:30, <strong>Korfu (CFU)</strong> 19:15, <strong>Kos (KGS)</strong> 18:00 a <strong>Zakynthos (ZTH)</strong> 04:00, Smartwings — vše mimo okno 10:00–17:00.</li>
+        <li><strong>OSR → Girona (GRO)</strong>, Ryanair (FR 4569) — letní odlety 2027 pouze v 08:40 (St) a 08:55 (Ne), mimo okno 10:00–17:00.</li>
+        <li><strong>OSR → Korfu (CFU)</strong> 19:10 a <strong>Kos (KGS)</strong> 18:50, Smartwings — mimo okno 10:00–17:00.</li>
         <li><strong>Řím (FCO, CIA)</strong>, <strong>Atény (ATH)</strong> a <strong>Madrid (MAD)</strong> — vyřazeno jako hlavní města.</li>
       </ul>
     </details>
@@ -964,9 +985,9 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <p><span class="footer-strong">Datum vyhledání dat:</span> 28. prosince 2026 (zdroje: OAG / letové řády dopravců Ryanair a Wizz Air pro léto 2027, přehled linek Katowice Airport a Kraków Airport).</p>
-      <p><span class="footer-strong">Upozornění k letovým řádům 2027:</span> Uvedené časy odletů a příletů pro rok 2027 jsou v místním čase (Řecko má v létě posun +1 hodinu, Kanárské ostrovy −1 hodinu oproti ČR/PL) a <strong>mohou se měnit podle konkrétního dne v týdnu</strong> i průběžných úprav letového řádu dopravci. Zobrazeny jsou pouze frekvence splňující okno 10:00–17:00.</p>
-      <p><span class="footer-strong">Orientační ceny:</span> Jednosměrný základní tarif (malé příruční zavazadlo) přepočtený z ceníků dopravců kurzem 1 PLN ≈ 5,52 Kč ke dni 28. 12. 2026. Ceny jsou dynamické a liší se podle obsazenosti konkrétního termínu.</p>
+      <p><span class="footer-strong">Datum vyhledání dat:</span> 28. prosince 2026 (zdroje: OAG / letové řády dopravců Ryanair, Wizz Air a Smartwings pro léto 2027, přehledy linek letišť Katowice, Krakov, Brno-Tuřany a Ostrava-Mošnov).</p>
+      <p><span class="footer-strong">Upozornění k letovým řádům 2027:</span> Uvedené časy odletů a příletů pro rok 2027 jsou v místním čase (Řecko má v létě posun +1 hodinu, Kanárské ostrovy −1 hodinu oproti ČR/PL) a <strong>mohou se měnit podle konkrétního dne v týdnu</strong> i průběžných úprav letového řádu dopravci. Zobrazeny jsou pouze frekvence splňující okno 10:00–17:00. U Smartwings jde o pravidelné sezónní linky s prodejem samostatných letenek.</p>
+      <p><span class="footer-strong">Orientační ceny:</span> Jednosměrný základní tarif (malé příruční zavazadlo). U odletů z Brna a Ostravy jde o orientační ceny v CZK z ceníků Ryanair a Smartwings, u odletů z Polska o přepočet kurzem 1 PLN ≈ 5,52 Kč ke dni 28. 12. 2026. Ceny jsou dynamické a liší se podle obsazenosti konkrétního termínu.</p>
     </div>
   </footer>
 
@@ -1757,12 +1778,187 @@
         availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
         prices: { jun: 1390, jul: 1760, aug: 1650, sep: 1490 }
+      },
+
+      // === BRNO (BRQ) — JIŽNÍ ITÁLIE ===
+      {
+        id: "brq-suf-qs",
+        airport: "BRQ",
+        country: "IT",
+        destination: "Lamezia Terme",
+        region: "Kalábrie",
+        iata: "SUF",
+        carrier: "Smartwings",
+        carrierCode: "smartwings",
+        flightNo: "QS 1470",
+        duration: "2 h 20 min",
+        tzShift: 0,
+        slots: [
+          { dep: "13:00", arr: "15:20", days: "Po" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Pravidelná sezónní linka (Čt 06:50 vyřazen)",
+        prices: { jun: 3290, jul: 4190, aug: 4290, sep: 3390 }
+      },
+
+      // === BRNO (BRQ) — ŘECKO ===
+      {
+        id: "brq-her-qs",
+        airport: "BRQ",
+        country: "GR",
+        destination: "Heraklion",
+        region: "Kréta",
+        iata: "HER",
+        carrier: "Smartwings",
+        carrierCode: "smartwings",
+        flightNo: "QS 1400",
+        duration: "2 h 30 min",
+        tzShift: 1,
+        slots: [
+          { dep: "11:20", arr: "14:50", days: "Čt, Ne" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Pravidelná sezónní linka květen–říjen 2027",
+        prices: { jun: 3490, jul: 4490, aug: 4690, sep: 3690 }
+      },
+
+      // === BRNO (BRQ) — ŠPANĚLSKO ===
+      {
+        id: "brq-agp-fr",
+        airport: "BRQ",
+        country: "ES",
+        destination: "Málaga",
+        region: "Costa del Sol · Andalusie",
+        iata: "AGP",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 3365",
+        duration: "3 h 25 min",
+        tzShift: 0,
+        slots: [
+          { dep: "10:00", arr: "13:25", days: "St" },
+          { dep: "16:55", arr: "20:20", days: "Ne" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1885, jul: 2830, aug: 2195, sep: 2075 }
+      },
+
+      // === OSTRAVA (OSR) — JIŽNÍ ITÁLIE ===
+      {
+        id: "osr-suf-qs",
+        airport: "OSR",
+        country: "IT",
+        destination: "Lamezia Terme",
+        region: "Kalábrie",
+        iata: "SUF",
+        carrier: "Smartwings",
+        carrierCode: "smartwings",
+        flightNo: "QS 1370",
+        duration: "2 h 10 min",
+        tzShift: 0,
+        slots: [
+          { dep: "13:15", arr: "15:25", days: "Čt" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Pravidelná sezónní linka červen–září 2027",
+        prices: { jun: 3590, jul: 4290, aug: 4390, sep: 3690 }
+      },
+
+      // === OSTRAVA (OSR) — ŘECKO ===
+      {
+        id: "osr-her-qs",
+        airport: "OSR",
+        country: "GR",
+        destination: "Heraklion",
+        region: "Kréta",
+        iata: "HER",
+        carrier: "Smartwings",
+        carrierCode: "smartwings",
+        flightNo: "QS 1302",
+        duration: "2 h 35 min",
+        tzShift: 1,
+        slots: [
+          { dep: "12:20", arr: "15:55", days: "St, Čt, Ne" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Pravidelná sezónní linka květen–říjen 2027",
+        prices: { jun: 3690, jul: 4590, aug: 4790, sep: 3590 }
+      },
+      {
+        id: "osr-rho-qs",
+        airport: "OSR",
+        country: "GR",
+        destination: "Rhodos",
+        region: "Dodekany",
+        iata: "RHO",
+        carrier: "Smartwings",
+        carrierCode: "smartwings",
+        flightNo: "QS 1310",
+        duration: "2 h 35 min",
+        tzShift: 1,
+        slots: [
+          { dep: "12:00", arr: "15:35", days: "Po, Čt" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Pravidelná sezónní linka červen–září 2027",
+        prices: { jun: 3890, jul: 4790, aug: 4890, sep: 3990 }
+      },
+      {
+        id: "osr-zth-qs",
+        airport: "OSR",
+        country: "GR",
+        destination: "Zakynthos",
+        region: "Jónské ostrovy",
+        iata: "ZTH",
+        carrier: "Smartwings",
+        carrierCode: "smartwings",
+        flightNo: "QS 1318",
+        duration: "2 h 15 min",
+        tzShift: 1,
+        slots: [
+          { dep: "12:30", arr: "15:45", days: "Út, Pá" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Pravidelná sezónní linka červen–říjen 2027",
+        prices: { jun: 3550, jul: 4490, aug: 4690, sep: 3790 }
+      },
+
+      // === OSTRAVA (OSR) — ŠPANĚLSKO ===
+      {
+        id: "osr-agp-fr",
+        airport: "OSR",
+        country: "ES",
+        destination: "Málaga",
+        region: "Costa del Sol · Andalusie",
+        iata: "AGP",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 4086",
+        duration: "3 h 30 min",
+        tzShift: 0,
+        slots: [
+          { dep: "11:00", arr: "14:30", days: "So" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka (Út 19:55 vyřazen)",
+        prices: { jun: 1050, jul: 1440, aug: 1390, sep: 1195 }
       }
     ];
 
     const AIRPORTS = [
       { code: "KTW", name: "Katowice", subtitle: "Pyrzowice" },
-      { code: "KRK", name: "Krakov", subtitle: "Balice" }
+      { code: "KRK", name: "Krakov", subtitle: "Balice" },
+      { code: "BRQ", name: "Brno", subtitle: "Tuřany" },
+      { code: "OSR", name: "Ostrava", subtitle: "Mošnov" }
     ];
 
     const COUNTRIES = [
@@ -1802,7 +1998,8 @@
       if (state.month !== "all" && flight.prices[state.month] != null) {
         return flight.prices[state.month];
       }
-      return Math.min(...Object.values(flight.prices));
+      const valid = Object.values(flight.prices).filter(v => v != null);
+      return valid.length ? Math.min(...valid) : 0;
     }
 
     function getEarliestMinutes(flight) {
@@ -1943,16 +2140,16 @@
             <section class="empty-state" role="status">
               <h2>Z Katowic (KTW) do Řecka v okně 10:00–17:00 nic nelétá</h2>
               <p>
-                Přímé linky z Katowic na Korfu (Wizz Air, 05:45) a do Heraklionu (Corendon, 18:45) jsou mimo požadovaný čas odletu 10:00–17:00. Přímé řecké linky v tomto okně odlétají z Krakova (KRK).
+                Přímé linky z Katowic na Korfu (Wizz Air, 05:45) a do Heraklionu (Corendon, 18:45) jsou mimo požadovaný čas odletu 10:00–17:00. Přímé řecké linky v tomto okně odlétají z Krakova (5), Ostravy (3) a Brna (1).
               </p>
               <div class="empty-actions">
-                <button type="button" class="reset-btn" id="switchToKrkGr">Zobrazit Řecko z Krakova (5 linek)</button>
+                <button type="button" class="reset-btn" id="switchToAllGr">Zobrazit Řecko ze všech letišť (9 linek)</button>
                 <button type="button" class="reset-btn secondary" id="resetFilters">Zobrazit vše</button>
               </div>
             </section>
           `;
-          document.getElementById("switchToKrkGr").addEventListener("click", () => {
-            setFilter("airport", "KRK");
+          document.getElementById("switchToAllGr").addEventListener("click", () => {
+            setFilter("airport", "all");
           });
           document.getElementById("resetFilters").addEventListener("click", resetAllFilters);
         } else {

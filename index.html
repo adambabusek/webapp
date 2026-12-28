@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Přímé lety k moři 2027 | KTW &amp; KRK → Jižní Itálie &amp; Řecko</title>
+  <meta name="description" content="Přímé nízkonákladové lety (Ryanair, Wizz Air) z Katowic a Krakova do jižní Itálie a Řecka v červnu a září 2027. Pouze odlety 10:00–17:00, bez hlavních měst.">
+  <meta name="theme-color" content="#0F2537">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Přímé lety k moři 2027 (KTW &amp; KRK)">
+  <meta property="og:description" content="22 přímých linek Ryanair a Wizz Air do jižní Itálie a Řecka v červnu a září 2027. Odlety striktně 10:00–17:00, bez Říma a Atén.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2537'/%3E%3Cpath d='M50 18L14 31l13 5 4 13 7-9 10 6 2-28z' fill='%23F4B942'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF8F4;
+      --border: #E6E0D5;
+      --border-strong: #D5CCBD;
+      --ink: #0F2537;
+      --ink-secondary: #4E6070;
+      --ink-muted: #6C7D8C;
+      --navy: #0F2537;
+      --navy-light: #193852;
+      --italy: #B84A27;
+      --italy-bg: #FDF1EC;
+      --italy-border: #F2D3C6;
+      --greece: #0B63A8;
+      --greece-bg: #EDF5FC;
+      --greece-border: #C5DEF4;
+      --ryanair: #073590;
+      --ryanair-accent: #F1C933;
+      --ryanair-bg: #EEF3FC;
+      --wizz: #B50073;
+      --wizz-bg: #FCEBF6;
+      --price: #0E6B47;
+      --price-bg: #ECF8F2;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 2px 10px rgba(15, 37, 55, 0.05), 0 1px 2px rgba(15, 37, 55, 0.04);
+      --shadow-sticky: 0 8px 24px rgba(15, 37, 55, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(155deg, #0D2234 0%, #163754 100%);
+      color: #FFFFFF;
+      padding: 20px 16px 22px;
+    }
+
+    .hero-inner,
+    .filter-inner,
+    .main,
+    .footer-inner {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #F4C95D;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(23px, 5.8vw, 31px);
+      line-height: 1.18;
+      font-weight: 780;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 60ch;
+    }
+
+    .criteria-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .criteria-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #F5F8FB;
+      white-space: nowrap;
+    }
+
+    .criteria-pill strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Sticky Filter Bar */
+    .filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 11px;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .filter-bar.is-stuck {
+      box-shadow: var(--shadow-sticky);
+    }
+
+    .filter-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-label {
+      flex: 0 0 44px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      min-height: 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .pill-btn.country-it[aria-pressed="true"] {
+      background: var(--italy);
+      border-color: var(--italy);
+    }
+
+    .pill-btn.country-gr[aria-pressed="true"] {
+      background: var(--greece);
+      border-color: var(--greece);
+    }
+
+    .pill-btn:focus-visible,
+    .sort-select:focus-visible,
+    .reset-btn:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--greece);
+      outline-offset: 2px;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 14px 16px 36px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .results-count {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .results-count strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .sort-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .sort-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-height: 34px;
+      cursor: pointer;
+    }
+
+    /* Airport & Country Sections */
+    .airport-section {
+      margin-bottom: 26px;
+    }
+
+    .airport-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .airport-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .airport-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .airport-name {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 780;
+      letter-spacing: -0.01em;
+    }
+
+    .airport-count {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .country-group {
+      margin-bottom: 18px;
+    }
+
+    .country-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .country-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .country-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .country-badge.it {
+      color: var(--italy);
+      background: var(--italy-bg);
+      border: 1px solid var(--italy-border);
+    }
+
+    .country-badge.gr {
+      color: var(--greece);
+      background: var(--greece-bg);
+      border: 1px solid var(--greece-border);
+    }
+
+    .country-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Card Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    /* Flight Card */
+    .flight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 15px 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dest-block {
+      min-width: 0;
+    }
+
+    .dest-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .dest-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 780;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .iata-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      padding: 2px 6px;
+      border-radius: 6px;
+      line-height: 1.2;
+    }
+
+    .dest-region {
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .carrier-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .carrier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 750;
+      padding: 4px 9px;
+      border-radius: 999px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .carrier-pill.ryanair {
+      background: var(--ryanair-bg);
+      color: var(--ryanair);
+    }
+
+    .carrier-pill.ryanair::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ryanair-accent);
+      box-shadow: 0 0 0 1.5px var(--ryanair);
+    }
+
+    .carrier-pill.wizz {
+      background: var(--wizz-bg);
+      color: var(--wizz);
+    }
+
+    .carrier-pill.wizz::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--wizz);
+    }
+
+    .flight-no {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* Schedule Strip */
+    .schedule-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .schedule-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .route-flow {
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .duration-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .tz-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--greece);
+      background: var(--greece-bg);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .slots-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slot-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slot-times {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15.5px;
+      font-weight: 750;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .slot-arrow {
+      color: var(--ink-muted);
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .slot-days {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--ink-secondary);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Card Bottom */
+    .card-bottom {
+      margin-top: auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .avail-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .avail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .avail-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--price);
+    }
+
+    .season-note {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .price-wrap {
+      text-align: right;
+      margin-left: auto;
+    }
+
+    .price-main {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      background: var(--price-bg);
+      color: var(--price);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .price-prefix {
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .price-detail {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0 auto 16px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 48ch;
+    }
+
+    .empty-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .reset-btn {
+      appearance: none;
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 650;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .reset-btn.secondary {
+      background: var(--surface);
+      color: var(--navy);
+    }
+
+    /* Info Box & Footer */
+    .excluded-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .excluded-box summary {
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .excluded-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .excluded-box summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1;
+    }
+
+    .excluded-box[open] summary::after {
+      content: "−";
+    }
+
+    .excluded-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: #EFECE5;
+      padding: 20px 16px 32px;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    /* Tablet / Desktop */
+    @media (min-width: 680px) {
+      .hero {
+        padding: 28px 24px 26px;
+      }
+
+      .filter-bar {
+        padding: 12px 24px;
+      }
+
+      .filter-grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 18px;
+      }
+
+      .filter-row {
+        overflow: visible;
+      }
+
+      .filter-label {
+        flex: 0 0 auto;
+      }
+
+      .main {
+        padding: 20px 24px 44px;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .footer {
+        padding: 22px 24px 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker">Letní letový řád 2027 · Přímé lety</div>
+      <h1>Jižní Itálie &amp; Řecko 2027</h1>
+      <p class="hero-sub">
+        Přehled přímých nízkonákladových linek z Katowic (KTW) a Krakova (KRK) s denním odletem bez brzkého vstávání a nočních příletů.
+      </p>
+      <div class="criteria-row" aria-label="Kritéria výběru">
+        <span class="criteria-pill">Odlet <strong>10:00–17:00</strong></span>
+        <span class="criteria-pill"><strong>Červen &amp; Září</strong> 2027</span>
+        <span class="criteria-pill"><strong>Ryanair</strong> &amp; <strong>Wizz Air</strong></span>
+        <span class="criteria-pill">Bez hlavních měst</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="filter-bar" id="filterBar" aria-label="Filtrování letů">
+    <div class="filter-inner">
+      <div class="filter-grid">
+        <div class="filter-row">
+          <span class="filter-label" id="lbl-airport">Odlet</span>
+          <div class="pill-group" role="group" aria-labelledby="lbl-airport">
+            <button type="button" class="pill-btn" data-filter="airport" data-value="all" aria-pressed="true">Vše</button>
+            <button type="button" class="pill-btn" data-filter="airport" data-value="KTW" aria-pressed="false">Katowice (KTW)</button>
+            <button type="button" class="pill-btn" data-filter="airport" data-value="KRK" aria-pressed="false">Krakov (KRK)</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label" id="lbl-country">Země</span>
+          <div class="pill-group" role="group" aria-labelledby="lbl-country">
+            <button type="button" class="pill-btn" data-filter="country" data-value="all" aria-pressed="true">Vše</button>
+            <button type="button" class="pill-btn country-it" data-filter="country" data-value="IT" aria-pressed="false">Itálie</button>
+            <button type="button" class="pill-btn country-gr" data-filter="country" data-value="GR" aria-pressed="false">Řecko</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label" id="lbl-month">Měsíc</span>
+          <div class="pill-group" role="group" aria-labelledby="lbl-month">
+            <button type="button" class="pill-btn" data-filter="month" data-value="all" aria-pressed="true">Vše</button>
+            <button type="button" class="pill-btn" data-filter="month" data-value="jun" aria-pressed="false">Červen</button>
+            <button type="button" class="pill-btn" data-filter="month" data-value="sep" aria-pressed="false">Září</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="results-count" id="resultsCount" aria-live="polite"></div>
+      <label class="sort-wrap">
+        Seřadit:
+        <select class="sort-select" id="sortSelect" aria-label="Řazení linek">
+          <option value="price">Nejlevnější</option>
+          <option value="time">Nejdřívější odlet</option>
+          <option value="name">Destinace A–Z</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="flightContainer"></div>
+
+    <details class="excluded-box">
+      <summary>Vyřazené linky (mimo okno 10:00–17:00 nebo hlavní města)</summary>
+      <ul class="excluded-list">
+        <li><strong>KTW → Korfu (CFU)</strong>, Wizz Air (W6 1023) — odlet pouze v 05:45 (mimo okno 10:00–17:00).</li>
+        <li><strong>KTW → Heraklion (HER)</strong>, Corendon (XR 3203) — odlet v 18:45 (mimo okno).</li>
+        <li><strong>KTW → Alghero (AHO)</strong>, Ryanair — odlety 06:15 a 17:50–20:10 (vše mimo okno).</li>
+        <li><strong>KTW → Katánie (CTA)</strong>, Wizz Air (W6 1151) — odlety 05:30 a 20:25 (v přehledu je pouze Ryanair FR 6373).</li>
+        <li><strong>KRK → Karpathos (AOK)</strong>, Ryanair (nová linka od 2. 6. 2027) — odlet v 08:20 (mimo okno).</li>
+        <li><strong>KRK → Heraklion (HER)</strong> a <strong>Rhodos (RHO)</strong>, Wizz Air — odlety v 05:35 (mimo okno).</li>
+        <li><strong>Řím (FCO, CIA)</strong> a <strong>Atény (ATH)</strong> — vyřazeno jako hlavní města.</li>
+      </ul>
+    </details>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><span class="footer-strong">Datum vyhledání dat:</span> 28. prosince 2026 (zdroje: OAG / letové řády dopravců Ryanair a Wizz Air pro léto 2027, přehled linek Katowice Airport a Kraków Airport).</p>
+      <p><span class="footer-strong">Upozornění k letovým řádům 2027:</span> Uvedené časy odletů a příletů pro rok 2027 jsou v místním čase (Řecko má v létě posun +1 hodinu oproti ČR/PL) a <strong>mohou se měnit podle konkrétního dne v týdnu</strong> i průběžných úprav letového řádu dopravci. Zobrazeny jsou pouze frekvence splňující okno 10:00–17:00.</p>
+      <p><span class="footer-strong">Orientační ceny:</span> Jednosměrný základní tarif (malé příruční zavazadlo) přepočtený z ceníků dopravců kurzem 1 PLN ≈ 5,52 Kč ke dni 28. 12. 2026. Ceny jsou dynamické a liší se podle obsazenosti konkrétního termínu.</p>
+    </div>
+  </footer>
+
+  <script>
+    const FLIGHTS = [
+      // === KATOWICE (KTW) — JIŽNÍ ITÁLIE ===
+      {
+        id: "ktw-bri-fr",
+        airport: "KTW",
+        country: "IT",
+        destination: "Bari",
+        region: "Apulie",
+        iata: "BRI",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 3492",
+        duration: "1 h 55 min",
+        tzShift: 0,
+        slots: [
+          { dep: "13:10", arr: "15:05", days: "Po" },
+          { dep: "14:15", arr: "16:10", days: "Pá" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Sezónní linka 29. 3. – 30. 10. 2027",
+        priceJun: 890,
+        priceSep: 1160
+      },
+      {
+        id: "ktw-bds-w6",
+        airport: "KTW",
+        country: "IT",
+        destination: "Brindisi",
+        region: "Apulie",
+        iata: "BDS",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 1133",
+        duration: "2 h 00 min",
+        tzShift: 0,
+        slots: [
+          { dep: "11:20", arr: "13:20", days: "St" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Sezónní linka 28. 3. – 27. 10. 2027",
+        priceJun: 1710,
+        priceSep: 1710
+      },
+      {
+        id: "ktw-cta-fr",
+        airport: "KTW",
+        country: "IT",
+        destination: "Katánie",
+        region: "Sicílie",
+        iata: "CTA",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 6373",
+        duration: "2 h 30 min",
+        tzShift: 0,
+        slots: [
+          { dep: "11:25", arr: "13:55", days: "So" },
+          { dep: "12:40", arr: "15:10", days: "Út" },
+          { dep: "14:15", arr: "16:45", days: "Čt" },
+          { dep: "15:35", arr: "18:05", days: "Pá" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Celoroční linka",
+        priceJun: 1130,
+        priceSep: 1330
+      },
+      {
+        id: "ktw-suf-fr",
+        airport: "KTW",
+        country: "IT",
+        destination: "Lamezia Terme",
+        region: "Kalábrie",
+        iata: "SUF",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 4592",
+        duration: "2 h 15 min",
+        tzShift: 0,
+        slots: [
+          { dep: "10:45", arr: "13:00", days: "St" },
+          { dep: "14:00", arr: "16:15", days: "So" },
+          { dep: "16:10", arr: "18:25", days: "Pá" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Sezónní linka 29. 3. – 30. 10. 2027",
+        priceJun: 1130,
+        priceSep: 1230
+      },
+      {
+        id: "ktw-suf-w6",
+        airport: "KTW",
+        country: "IT",
+        destination: "Lamezia Terme",
+        region: "Kalábrie",
+        iata: "SUF",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 1137",
+        duration: "2 h 10 min",
+        tzShift: 0,
+        slots: [
+          { dep: "10:05", arr: "12:15", days: "Út, Čt, So" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Letní provoz 8. 6. – 25. 9. 2027",
+        priceJun: 1260,
+        priceSep: 1260
+      },
+      {
+        id: "ktw-nap-fr",
+        airport: "KTW",
+        country: "IT",
+        destination: "Neapol",
+        region: "Kampánie",
+        iata: "NAP",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 3148",
+        duration: "2 h 05 min",
+        tzShift: 0,
+        slots: [
+          { dep: "12:50", arr: "14:55", days: "Vybrané dny" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Celoroční linka",
+        priceJun: 790,
+        priceSep: 1450
+      },
+      {
+        id: "ktw-nap-w6",
+        airport: "KTW",
+        country: "IT",
+        destination: "Neapol",
+        region: "Kampánie",
+        iata: "NAP",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 1049",
+        duration: "2 h 05 min",
+        tzShift: 0,
+        slots: [
+          { dep: "11:55", arr: "14:00", days: "Pá" },
+          { dep: "12:10", arr: "14:15", days: "Po" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Celoroční linka",
+        priceJun: 1260,
+        priceSep: 1390
+      },
+      {
+        id: "ktw-reg-fr",
+        airport: "KTW",
+        country: "IT",
+        destination: "Reggio Calabria",
+        region: "Kalábrie",
+        iata: "REG",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 7104",
+        duration: "2 h 20 min",
+        tzShift: 0,
+        slots: [
+          { dep: "12:25", arr: "14:45", days: "Ne" },
+          { dep: "12:35", arr: "14:55", days: "Čt" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Sezónní linka 28. 3. – 28. 10. 2027",
+        priceJun: 1085,
+        priceSep: 1380
+      },
+      {
+        id: "ktw-tps-fr",
+        airport: "KTW",
+        country: "IT",
+        destination: "Trapani",
+        region: "Sicílie",
+        iata: "TPS",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 3647",
+        duration: "2 h 30 min",
+        tzShift: 0,
+        slots: [
+          { dep: "12:55", arr: "15:25", days: "So" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Sezónní linka 30. 3. – 30. 10. 2027",
+        priceJun: 1060,
+        priceSep: 1160
+      },
+
+      // === KRAKOV (KRK) — JIŽNÍ ITÁLIE ===
+      {
+        id: "krk-bri-fr",
+        airport: "KRK",
+        country: "IT",
+        destination: "Bari",
+        region: "Apulie",
+        iata: "BRI",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 2722 / 2966",
+        duration: "1 h 50 min",
+        tzShift: 0,
+        slots: [
+          { dep: "12:40", arr: "14:30", days: "St" },
+          { dep: "12:50", arr: "14:40", days: "Ne" },
+          { dep: "13:05", arr: "14:55", days: "Čt" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Celoroční linka",
+        priceJun: 940,
+        priceSep: 1090
+      },
+      {
+        id: "krk-cag-fr",
+        airport: "KRK",
+        country: "IT",
+        destination: "Cagliari",
+        region: "Sardinie",
+        iata: "CAG",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 4426",
+        duration: "2 h 25 min",
+        tzShift: 0,
+        slots: [
+          { dep: "12:40", arr: "15:05", days: "Út" },
+          { dep: "14:20", arr: "16:45", days: "Pá" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Celoroční linka",
+        priceJun: 1525,
+        priceSep: 1525
+      },
+      {
+        id: "krk-cta-fr",
+        airport: "KRK",
+        country: "IT",
+        destination: "Katánie",
+        region: "Sicílie",
+        iata: "CTA",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 2726 / 8707",
+        duration: "2 h 30 min",
+        tzShift: 0,
+        slots: [
+          { dep: "11:30", arr: "14:00", days: "Vybrané dny" },
+          { dep: "13:25", arr: "15:55", days: "Vybrané dny" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Celoroční linka",
+        priceJun: 1120,
+        priceSep: 1370
+      },
+      {
+        id: "krk-suf-fr",
+        airport: "KRK",
+        country: "IT",
+        destination: "Lamezia Terme",
+        region: "Kalábrie",
+        iata: "SUF",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 5145",
+        duration: "2 h 15 min",
+        tzShift: 0,
+        slots: [
+          { dep: "11:20", arr: "13:35", days: "Pá" },
+          { dep: "12:15", arr: "14:30", days: "Út" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Celoroční linka",
+        priceJun: 1630,
+        priceSep: 1680
+      },
+      {
+        id: "krk-nap-fr",
+        airport: "KRK",
+        country: "IT",
+        destination: "Neapol",
+        region: "Kampánie",
+        iata: "NAP",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 720",
+        duration: "2 h 00 min",
+        tzShift: 0,
+        slots: [
+          { dep: "10:25", arr: "12:25", days: "Út" },
+          { dep: "11:20", arr: "13:20", days: "Vybrané termíny" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Celoroční linka",
+        priceJun: 1500,
+        priceSep: 1835
+      },
+      {
+        id: "krk-olb-fr",
+        airport: "KRK",
+        country: "IT",
+        destination: "Olbia",
+        region: "Sardinie",
+        iata: "OLB",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 6734",
+        duration: "2 h 15 min",
+        tzShift: 0,
+        slots: [
+          { dep: "12:10", arr: "14:25", days: "So" },
+          { dep: "12:55", arr: "15:10", days: "Čt" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Sezónní linka březen–říjen 2027",
+        priceJun: 2140,
+        priceSep: 1895
+      },
+      {
+        id: "krk-pmo-fr",
+        airport: "KRK",
+        country: "IT",
+        destination: "Palermo",
+        region: "Sicílie",
+        iata: "PMO",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 6232",
+        duration: "2 h 20 min",
+        tzShift: 0,
+        slots: [
+          { dep: "10:05", arr: "12:25", days: "Po" },
+          { dep: "10:15", arr: "12:35", days: "Pá" },
+          { dep: "10:20", arr: "12:40", days: "Čt" },
+          { dep: "14:50", arr: "17:10", days: "So" },
+          { dep: "15:55", arr: "18:15", days: "Ne" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Celoroční linka",
+        priceJun: 1450,
+        priceSep: 1595
+      },
+      {
+        id: "krk-psr-fr",
+        airport: "KRK",
+        country: "IT",
+        destination: "Pescara",
+        region: "Abruzzo · Jižní Jadran",
+        iata: "PSR",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 3045",
+        duration: "1 h 45 min",
+        tzShift: 0,
+        slots: [
+          { dep: "15:20", arr: "17:05", days: "St" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Celoroční linka",
+        priceJun: 910,
+        priceSep: 1010
+      },
+
+      // === KRAKOV (KRK) — ŘECKO ===
+      {
+        id: "krk-chq-fr",
+        airport: "KRK",
+        country: "GR",
+        destination: "Chania",
+        region: "Kréta",
+        iata: "CHQ",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 3051",
+        duration: "2 h 35 min",
+        tzShift: 1,
+        slots: [
+          { dep: "11:55", arr: "15:30", days: "Čt" },
+          { dep: "12:00", arr: "15:35", days: "Ne" },
+          { dep: "13:35", arr: "17:10", days: "St" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Sezónní linka březen–říjen 2027",
+        priceJun: 1930,
+        priceSep: 1830
+      },
+      {
+        id: "krk-cfu-fr",
+        airport: "KRK",
+        country: "GR",
+        destination: "Korfu (Kerkyra)",
+        region: "Jónské ostrovy",
+        iata: "CFU",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "Ryanair přímý",
+        duration: "2 h 00 min",
+        tzShift: 1,
+        slots: [
+          { dep: "12:30", arr: "15:30", days: "Vybrané dny" },
+          { dep: "12:35", arr: "15:35", days: "Vybrané dny" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Sezónní linka březen–říjen 2027",
+        priceJun: 1485,
+        priceSep: 1270
+      },
+      {
+        id: "krk-rho-fr",
+        airport: "KRK",
+        country: "GR",
+        destination: "Rhodos",
+        region: "Dodekany",
+        iata: "RHO",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 7040",
+        duration: "2 h 40 min",
+        tzShift: 1,
+        slots: [
+          { dep: "10:55", arr: "14:35", days: "Po" },
+          { dep: "11:40", arr: "15:20", days: "Út" },
+          { dep: "12:15", arr: "15:55", days: "So" },
+          { dep: "16:15", arr: "19:55", days: "Čt" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Sezónní linka březen–říjen 2027",
+        priceJun: 1365,
+        priceSep: 1315
+      },
+      {
+        id: "krk-jtr-fr",
+        airport: "KRK",
+        country: "GR",
+        destination: "Santorini (Thira)",
+        region: "Kyklady",
+        iata: "JTR",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 4457",
+        duration: "2 h 30 min",
+        tzShift: 1,
+        slots: [
+          { dep: "11:15", arr: "14:45", days: "Vybrané dny" },
+          { dep: "11:25", arr: "14:55", days: "Vybrané dny" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Letní sezóna červen–září 2027",
+        priceJun: 2395,
+        priceSep: 1855
+      },
+      {
+        id: "krk-skg-fr",
+        airport: "KRK",
+        country: "GR",
+        destination: "Soluň (Thessaloniki)",
+        region: "Chalkidiki · Makedonie",
+        iata: "SKG",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 2777",
+        duration: "2 h 00 min",
+        tzShift: 1,
+        slots: [
+          { dep: "12:20", arr: "15:20", days: "Vybrané dny" }
+        ],
+        months: ["jun", "sep"],
+        availabilityLabel: "Červen i září",
+        seasonNote: "Celoroční linka",
+        priceJun: 685,
+        priceSep: 1025
+      }
+    ];
+
+    const AIRPORTS = [
+      { code: "KTW", name: "Katowice", subtitle: "Pyrzowice" },
+      { code: "KRK", name: "Krakov", subtitle: "Balice" }
+    ];
+
+    const COUNTRIES = [
+      { code: "IT", label: "Jižní Itálie", badgeClass: "it", note: "Stejné časové pásmo" },
+      { code: "GR", label: "Řecko", badgeClass: "gr", note: "Místní přílet +1 h" }
+    ];
+
+    const state = {
+      airport: "all",
+      country: "all",
+      month: "all",
+      sort: "price"
+    };
+
+    const container = document.getElementById("flightContainer");
+    const resultsCount = document.getElementById("resultsCount");
+    const sortSelect = document.getElementById("sortSelect");
+    const filterBar = document.getElementById("filterBar");
+
+    function formatCzk(amount) {
+      return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + "\u00A0Kč";
+    }
+
+    function getActivePrice(flight) {
+      if (state.month === "jun") return flight.priceJun;
+      if (state.month === "sep") return flight.priceSep;
+      return Math.min(flight.priceJun, flight.priceSep);
+    }
+
+    function getEarliestMinutes(flight) {
+      const [h, m] = flight.slots[0].dep.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function pluralizeLinks(n) {
+      if (n === 1) return "1 linka";
+      if (n >= 2 && n <= 4) return `${n} linky`;
+      return `${n} linek`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCard(flight) {
+      const activePrice = getActivePrice(flight);
+      let priceDetail = "";
+      if (state.month === "jun") {
+        priceDetail = "Orientačně červen 2027 (1 směr)";
+      } else if (state.month === "sep") {
+        priceDetail = "Orientačně září 2027 (1 směr)";
+      } else if (flight.priceJun === flight.priceSep) {
+        priceDetail = "Červen i září cca stejně (1 směr)";
+      } else {
+        priceDetail = `Červen ~${formatCzk(flight.priceJun)} · Září ~${formatCzk(flight.priceSep)}`;
+      }
+
+      const monthText = state.month === "jun"
+        ? "Červen 2027"
+        : state.month === "sep"
+          ? "Září 2027"
+          : flight.availabilityLabel;
+
+      const slotsHtml = flight.slots.map(slot => `
+        <div class="slot-item">
+          <div class="slot-times">
+            <span>${escapeHtml(slot.dep)}</span>
+            <span class="slot-arrow" aria-hidden="true">→</span>
+            <span>${escapeHtml(slot.arr)}</span>
+          </div>
+          <span class="slot-days">${escapeHtml(slot.days)}</span>
+        </div>
+      `).join("");
+
+      const tzHtml = flight.tzShift > 0
+        ? `<span class="tz-badge">+${flight.tzShift} h posun</span>`
+        : "";
+
+      return `
+        <article class="flight-card">
+          <div class="card-top">
+            <div class="dest-block">
+              <div class="dest-title-row">
+                <h3 class="dest-name">${escapeHtml(flight.destination)}</h3>
+                <span class="iata-tag" title="IATA kód letiště">${escapeHtml(flight.iata)}</span>
+              </div>
+              <div class="dest-region">${escapeHtml(flight.region)}</div>
+            </div>
+            <div class="carrier-block">
+              <span class="carrier-pill ${flight.carrierCode}">${escapeHtml(flight.carrier)}</span>
+              <span class="flight-no">${escapeHtml(flight.flightNo)}</span>
+            </div>
+          </div>
+
+          <div class="schedule-box">
+            <div class="schedule-meta">
+              <span class="route-flow">${escapeHtml(flight.airport)} → ${escapeHtml(flight.iata)}</span>
+              <span class="duration-info">${escapeHtml(flight.duration)} ${tzHtml}</span>
+            </div>
+            <div class="slots-list">
+              ${slotsHtml}
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="avail-wrap">
+              <span class="avail-pill"><span class="avail-dot" aria-hidden="true"></span>${escapeHtml(monthText)}</span>
+              <span class="season-note">${escapeHtml(flight.seasonNote)}</span>
+            </div>
+            <div class="price-wrap">
+              <div class="price-main">
+                <span class="price-prefix">od</span>
+                <span>${formatCzk(activePrice)}</span>
+              </div>
+              <div class="price-detail">${priceDetail}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const filtered = FLIGHTS.filter(f => {
+        if (state.airport !== "all" && f.airport !== state.airport) return false;
+        if (state.country !== "all" && f.country !== state.country) return false;
+        if (state.month !== "all" && !f.months.includes(state.month)) return false;
+        return true;
+      });
+
+      const sorted = [...filtered].sort((a, b) => {
+        if (state.sort === "price") {
+          const diff = getActivePrice(a) - getActivePrice(b);
+          return diff !== 0 ? diff : a.destination.localeCompare(b.destination, "cs");
+        }
+        if (state.sort === "time") {
+          const diff = getEarliestMinutes(a) - getEarliestMinutes(b);
+          return diff !== 0 ? diff : a.destination.localeCompare(b.destination, "cs");
+        }
+        return a.destination.localeCompare(b.destination, "cs");
+      });
+
+      const monthNote = state.month === "jun"
+        ? " · ceny pro červen"
+        : state.month === "sep"
+          ? " · ceny pro září"
+          : "";
+      resultsCount.innerHTML = `Zobrazeno <strong>${pluralizeLinks(sorted.length)}</strong> z ${FLIGHTS.length}${monthNote}`;
+
+      if (sorted.length === 0) {
+        if (state.airport === "KTW" && state.country === "GR") {
+          container.innerHTML = `
+            <section class="empty-state" role="status">
+              <h2>Z Katowic (KTW) do Řecka v okně 10:00–17:00 nic nelétá</h2>
+              <p>
+                Přímé linky z Katowic na Korfu (Wizz Air, 05:45) a do Heraklionu (Corendon, 18:45) jsou mimo požadovaný čas odletu 10:00–17:00. Přímé řecké linky v tomto okně odlétají z Krakova (KRK).
+              </p>
+              <div class="empty-actions">
+                <button type="button" class="reset-btn" id="switchToKrkGr">Zobrazit Řecko z Krakova (5 linek)</button>
+                <button type="button" class="reset-btn secondary" id="resetFilters">Zobrazit vše</button>
+              </div>
+            </section>
+          `;
+          document.getElementById("switchToKrkGr").addEventListener("click", () => {
+            setFilter("airport", "KRK");
+          });
+          document.getElementById("resetFilters").addEventListener("click", resetAllFilters);
+        } else {
+          container.innerHTML = `
+            <section class="empty-state" role="status">
+              <h2>Žádná linka neodpovídá zvolenému filtru</h2>
+              <p>Zkuste upravit výběr odletového letiště, země nebo měsíce.</p>
+              <div class="empty-actions">
+                <button type="button" class="reset-btn" id="resetFilters">Zobrazit všechny linky</button>
+              </div>
+            </section>
+          `;
+          document.getElementById("resetFilters").addEventListener("click", resetAllFilters);
+        }
+        return;
+      }
+
+      const sectionsHtml = AIRPORTS.map(ap => {
+        const apFlights = sorted.filter(f => f.airport === ap.code);
+        if (apFlights.length === 0) return "";
+
+        const countriesHtml = COUNTRIES.map(c => {
+          const cFlights = apFlights.filter(f => f.country === c.code);
+          if (cFlights.length === 0) return "";
+
+          return `
+            <div class="country-group">
+              <div class="country-header">
+                <span class="country-badge ${c.badgeClass}">${c.label} · ${pluralizeLinks(cFlights.length)}</span>
+                <span class="country-note">${c.note}</span>
+              </div>
+              <div class="cards-grid">
+                ${cFlights.map(renderCard).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="airport-section" aria-label="Odlety z letiště ${ap.name}">
+            <div class="airport-header">
+              <div class="airport-title-wrap">
+                <span class="airport-code">${ap.code}</span>
+                <h2 class="airport-name">${ap.name} (${ap.subtitle})</h2>
+              </div>
+              <span class="airport-count">${pluralizeLinks(apFlights.length)}</span>
+            </div>
+            ${countriesHtml}
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = sectionsHtml;
+    }
+
+    function syncFilterButtons() {
+      document.querySelectorAll(".pill-btn").forEach(btn => {
+        const key = btn.dataset.filter;
+        const val = btn.dataset.value;
+        btn.setAttribute("aria-pressed", String(state[key] === val));
+      });
+    }
+
+    function setFilter(key, value) {
+      state[key] = value;
+      syncFilterButtons();
+      render();
+    }
+
+    function resetAllFilters() {
+      state.airport = "all";
+      state.country = "all";
+      state.month = "all";
+      syncFilterButtons();
+      render();
+    }
+
+    document.querySelectorAll(".pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setFilter(btn.dataset.filter, btn.dataset.value);
+      });
+    });
+
+    sortSelect.addEventListener("change", () => {
+      state.sort = sortSelect.value;
+      render();
+    });
+
+    // Subtle elevation when filter bar becomes sticky
+    window.addEventListener("scroll", () => {
+      filterBar.classList.toggle("is-stuck", window.scrollY > 120);
+    }, { passive: true });
+
+    render();
+  </script>
+</body>
+</html>

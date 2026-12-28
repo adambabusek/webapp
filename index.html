@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Přímé lety k moři 2027 | KTW, KRK, BRQ &amp; OSR → Itálie, Řecko, Španělsko &amp; Chorvatsko</title>
-  <meta name="description" content="Přímé lety (Ryanair, Wizz Air, Smartwings) z Katowic, Krakova, Brna a Ostravy do jižní Itálie, Řecka, Španělska a Chorvatska (Split, Dubrovník) v červnu až září 2027. Pouze odlety 10:00–17:00, bez hlavních měst.">
+  <meta name="description" content="Přímé lety (Ryanair, Wizz Air, Smartwings) z Katowic, Krakova, Brna a Ostravy do jižní Itálie, Řecka (vč. Atén), Španělska a Chorvatska (Split, Dubrovník) v červnu až září 2027. Pouze odlety 10:00–17:00.">
   <meta name="theme-color" content="#0F2537">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Přímé lety k moři 2027 (KTW, KRK, BRQ &amp; OSR)">
-  <meta property="og:description" content="48 přímých linek Ryanair, Wizz Air a Smartwings do jižní Itálie, Řecka, Španělska a Chorvatska (Split, Dubrovník) v červnu–září 2027. Odlety striktně 10:00–17:00.">
+  <meta property="og:description" content="50 přímých linek Ryanair, Wizz Air a Smartwings do jižní Itálie, Řecka (vč. Atén), Španělska a Chorvatska (Split, Dubrovník) v červnu–září 2027. Odlety striktně 10:00–17:00.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2537'/%3E%3Cpath d='M50 18L14 31l13 5 4 13 7-9 10 6 2-28z' fill='%23F4B942'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -916,7 +916,7 @@
         <span class="criteria-pill">Odlet <strong>10:00–17:00</strong></span>
         <span class="criteria-pill"><strong>Červen – Září</strong> 2027</span>
         <span class="criteria-pill"><span><strong>Ryanair</strong>, <strong>Wizz Air</strong> &amp; <strong>Smartwings</strong></span></span>
-        <span class="criteria-pill">Bez hlavních měst</span>
+        <span class="criteria-pill">Vč. Atén (bez Říma/Madridu)</span>
       </div>
     </div>
   </header>
@@ -996,7 +996,9 @@
         <li><strong>BRQ → Rhodos (RHO)</strong> 19:30, <strong>Korfu (CFU)</strong> 19:15, <strong>Kos (KGS)</strong> 18:00 a <strong>Zakynthos (ZTH)</strong> 04:00, Smartwings — vše mimo okno 10:00–17:00.</li>
         <li><strong>OSR → Girona (GRO)</strong>, Ryanair (FR 4569) — letní odlety 2027 pouze v 08:40 (St) a 08:55 (Ne), mimo okno 10:00–17:00.</li>
         <li><strong>OSR → Korfu (CFU)</strong> 19:10 a <strong>Kos (KGS)</strong> 18:50, Smartwings — mimo okno 10:00–17:00.</li>
-        <li><strong>Řím (FCO, CIA)</strong>, <strong>Atény (ATH)</strong> a <strong>Madrid (MAD)</strong> — vyřazeno jako hlavní města.</li>
+        <li><strong>KTW → Atény (ATH)</strong> — Wizz Air (W6 1021: Po/Pá 05:25, St 19:40) a Ryanair (St 19:45, Pá 18:55) mimo okno; nedělní Ryanair 13:05 je zobrazen.</li>
+        <li><strong>KRK → Atény (ATH)</strong> — Aegean Airlines (A3 869: Út 18:30, Pá 21:20) a ranní frekvence Ryanair (06:05–09:50) mimo okno; Po 11:35 a Pá 13:15 jsou zobrazeny.</li>
+        <li><strong>Řím (FCO, CIA)</strong> a <strong>Madrid (MAD)</strong> — vyřazeno jako hlavní města.</li>
       </ul>
     </details>
   </main>
@@ -2034,6 +2036,49 @@
         availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka (Po 05:55 a Út 22:50 vyřazeny)",
         prices: { jun: 805, jul: 685, aug: 755, sep: 855 }
+      },
+      // === KATOWICE (KTW) — ŘECKO (ATÉNY) ===
+      {
+        id: "ktw-ath-fr",
+        airport: "KTW",
+        country: "GR",
+        destination: "Atény",
+        region: "Attika (pevnina)",
+        iata: "ATH",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 2615",
+        duration: "2 h 25 min",
+        tzShift: 1,
+        slots: [
+          { dep: "13:05", arr: "16:30", days: "Ne" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka (St 19:45, Pá 18:55 a Wizz Air W6 1021 05:25/19:40 mimo okno)",
+        prices: { jun: 1095, jul: 1585, aug: 1440, sep: 1245 }
+      },
+      // === KRAKOV (KRK) — ŘECKO (ATÉNY) ===
+      {
+        id: "krk-ath-fr",
+        airport: "KRK",
+        country: "GR",
+        destination: "Atény",
+        region: "Attika (pevnina)",
+        iata: "ATH",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 2611",
+        duration: "2 h 20 min",
+        tzShift: 1,
+        slots: [
+          { dep: "11:35", arr: "14:55", days: "Po" },
+          { dep: "13:15", arr: "16:35", days: "Pá" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka (Út–Čt, So–Ne 06:05–09:50 a Aegean A3 869 18:30/21:20 mimo okno)",
+        prices: { jun: 1490, jul: 1660, aug: 1415, sep: 1565 }
       }
     ];
 
@@ -2219,24 +2264,7 @@
       resultsCount.innerHTML = `Zobrazeno <strong>${pluralizeLinks(sorted.length)}</strong> z ${FLIGHTS.length}${monthNote}`;
 
       if (sorted.length === 0) {
-        if (state.airport === "KTW" && state.country === "GR") {
-          container.innerHTML = `
-            <section class="empty-state" role="status">
-              <h2>Z Katowic (KTW) do Řecka v okně 10:00–17:00 nic nelétá</h2>
-              <p>
-                Přímé linky z Katowic na Korfu (Wizz Air, 05:45) a do Heraklionu (Corendon, 18:45) jsou mimo požadovaný čas odletu 10:00–17:00. Přímé řecké linky v tomto okně odlétají z Krakova (5), Ostravy (3) a Brna (1).
-              </p>
-              <div class="empty-actions">
-                <button type="button" class="reset-btn" id="switchToAllGr">Zobrazit Řecko ze všech letišť (9 linek)</button>
-                <button type="button" class="reset-btn secondary" id="resetFilters">Zobrazit vše</button>
-              </div>
-            </section>
-          `;
-          document.getElementById("switchToAllGr").addEventListener("click", () => {
-            setFilter("airport", "all");
-          });
-          document.getElementById("resetFilters").addEventListener("click", resetAllFilters);
-        } else if ((state.airport === "BRQ" || state.airport === "OSR") && state.country === "HR") {
+        if ((state.airport === "BRQ" || state.airport === "OSR") && state.country === "HR") {
           const apLabel = state.airport === "BRQ" ? "Brna (BRQ)" : "Ostravy (OSR)";
           container.innerHTML = `
             <section class="empty-state" role="status">

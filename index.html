@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Přímé lety k moři 2027 | KTW, KRK, BRQ &amp; OSR → Itálie, Řecko &amp; Španělsko</title>
-  <meta name="description" content="Přímé lety (Ryanair, Wizz Air, Smartwings) z Katowic, Krakova, Brna a Ostravy do jižní Itálie, Řecka a Španělska v červnu až září 2027. Pouze odlety 10:00–17:00, bez hlavních měst.">
+  <title>Přímé lety k moři 2027 | KTW, KRK, BRQ &amp; OSR → Itálie, Řecko, Španělsko &amp; Chorvatsko</title>
+  <meta name="description" content="Přímé lety (Ryanair, Wizz Air, Smartwings) z Katowic, Krakova, Brna a Ostravy do jižní Itálie, Řecka, Španělska a Chorvatska (Split, Dubrovník) v červnu až září 2027. Pouze odlety 10:00–17:00, bez hlavních měst.">
   <meta name="theme-color" content="#0F2537">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Přímé lety k moři 2027 (KTW, KRK, BRQ &amp; OSR)">
-  <meta property="og:description" content="45 přímých linek Ryanair, Wizz Air a Smartwings do jižní Itálie, Řecka a Španělska (červen–září 2027). Odlety striktně 10:00–17:00, bez Říma, Atén a Madridu.">
+  <meta property="og:description" content="48 přímých linek Ryanair, Wizz Air a Smartwings do jižní Itálie, Řecka, Španělska a Chorvatska (Split, Dubrovník) v červnu–září 2027. Odlety striktně 10:00–17:00.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2537'/%3E%3Cpath d='M50 18L14 31l13 5 4 13 7-9 10 6 2-28z' fill='%23F4B942'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -31,6 +31,9 @@
       --spain: #A85E08;
       --spain-bg: #FEF6E6;
       --spain-border: #F0D59B;
+      --croatia: #0A7B78;
+      --croatia-bg: #EAF8F7;
+      --croatia-border: #B6E3E0;
       --ryanair: #073590;
       --ryanair-accent: #F1C933;
       --ryanair-bg: #EEF3FC;
@@ -224,6 +227,11 @@
       border-color: var(--spain);
     }
 
+    .pill-btn.country-hr[aria-pressed="true"] {
+      background: var(--croatia);
+      border-color: var(--croatia);
+    }
+
     .pill-btn:focus-visible,
     .sort-select:focus-visible,
     .reset-btn:focus-visible,
@@ -373,6 +381,12 @@
       color: var(--spain);
       background: var(--spain-bg);
       border: 1px solid var(--spain-border);
+    }
+
+    .country-badge.hr {
+      color: var(--croatia);
+      background: var(--croatia-bg);
+      border: 1px solid var(--croatia-border);
     }
 
     .country-note {
@@ -894,7 +908,7 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-kicker">Letní letový řád 2027 · Přímé lety</div>
-      <h1>Jižní Itálie, Řecko &amp; Španělsko 2027</h1>
+      <h1>Itálie, Řecko, Španělsko &amp; Chorvatsko 2027</h1>
       <p class="hero-sub">
         Přehled přímých letů z Katowic (KTW), Krakova (KRK), Brna (BRQ) a Ostravy (OSR) s denním odletem bez brzkého vstávání a nočních příletů.
       </p>
@@ -928,6 +942,7 @@
             <button type="button" class="pill-btn country-it" data-filter="country" data-value="IT" aria-pressed="false">Itálie</button>
             <button type="button" class="pill-btn country-gr" data-filter="country" data-value="GR" aria-pressed="false">Řecko</button>
             <button type="button" class="pill-btn country-es" data-filter="country" data-value="ES" aria-pressed="false">Španělsko</button>
+            <button type="button" class="pill-btn country-hr" data-filter="country" data-value="HR" aria-pressed="false">Chorvatsko</button>
           </div>
         </div>
 
@@ -963,17 +978,20 @@
     <details class="excluded-box">
       <summary>Vyřazené linky (mimo okno 10:00–17:00, severní Itálie nebo hlavní města)</summary>
       <ul class="excluded-list">
+        <li><strong>KTW → Dubrovník (DBV)</strong>, Ryanair (FR 6260) — odlety pouze ve 20:00 (Ne) a 21:25 (Pá), mimo okno (v přehledu je Wizz Air W6 1035).</li>
         <li><strong>KTW → Korfu (CFU)</strong>, Wizz Air (W6 1023) — odlet pouze v 05:45 (mimo okno 10:00–17:00).</li>
         <li><strong>KTW → Heraklion (HER)</strong>, Corendon (XR 3203) — odlet v 18:45 (mimo okno).</li>
         <li><strong>KTW → Alghero (AHO)</strong>, Ryanair — odlety 06:15 a 17:50–20:10 (vše mimo okno).</li>
         <li><strong>KTW → Katánie (CTA)</strong>, Wizz Air (W6 1151) — odlety 05:30 a 20:25 (v přehledu je pouze Ryanair FR 6373).</li>
         <li><strong>KTW → Fuerteventura (FUE)</strong>, Wizz Air — pouze zimní sezóna (přerušeno 26. 3. – 1. 11. 2027).</li>
+        <li><strong>KRK → Split (SPU)</strong>, Wizz Air (W6 1925) — všechny letní odlety (Po, St, Pá) pouze v 19:20 (mimo okno 10:00–17:00).</li>
         <li><strong>KRK → Alicante (ALC)</strong>, Ryanair — letní odlety 05:45, 07:20, 09:45 a 17:20–19:30 (vše mimo okno).</li>
         <li><strong>KRK → Palma de Mallorca (PMI)</strong>, Ryanair — letní odlety 07:05, 07:10 a 17:35–17:50 (mimo okno).</li>
         <li><strong>KRK → Castellón (CDT)</strong>, <strong>Fuerteventura (FUE)</strong>, <strong>Gran Canaria (LPA)</strong>, <strong>Zaragoza (ZAZ)</strong>, Ryanair — letní odlety 05:50–07:30 (mimo okno).</li>
         <li><strong>KRK → Bilbao (BIO)</strong>, Wizz Air — odlet v 06:15 (mimo okno).</li>
         <li><strong>KRK → Karpathos (AOK)</strong>, Ryanair — nová linka od 2. 6. 2027, odlet v 08:20 (mimo okno).</li>
         <li><strong>KRK → Heraklion (HER)</strong> a <strong>Rhodos (RHO)</strong>, Wizz Air — odlety v 05:35 (mimo okno).</li>
+        <li><strong>BRQ / OSR → Split (SPU) a Dubrovník (DBV)</strong> — z Brna ani Ostravy nelétají přímé pravidelné linky do Splitu či Dubrovníku.</li>
         <li><strong>BRQ → Milán Bergamo (BGY)</strong> a <strong>Malpensa (MXP)</strong> — severní Itálie (mimo cílovou oblast jižní Itálie).</li>
         <li><strong>BRQ → Rhodos (RHO)</strong> 19:30, <strong>Korfu (CFU)</strong> 19:15, <strong>Kos (KGS)</strong> 18:00 a <strong>Zakynthos (ZTH)</strong> 04:00, Smartwings — vše mimo okno 10:00–17:00.</li>
         <li><strong>OSR → Girona (GRO)</strong>, Ryanair (FR 4569) — letní odlety 2027 pouze v 08:40 (St) a 08:55 (Ne), mimo okno 10:00–17:00.</li>
@@ -1951,6 +1969,71 @@
         availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka (Út 19:55 vyřazen)",
         prices: { jun: 1050, jul: 1440, aug: 1390, sep: 1195 }
+      },
+
+      // === KATOWICE (KTW) — CHORVATSKO (SPLIT & DUBROVNÍK) ===
+      {
+        id: "ktw-spu-w6",
+        airport: "KTW",
+        country: "HR",
+        destination: "Split",
+        region: "Střední Dalmácie",
+        iata: "SPU",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 1037",
+        duration: "1 h 40 min",
+        tzShift: 0,
+        slots: [
+          { dep: "16:00", arr: "17:40", days: "Út, So" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Letní provoz 6. 6. – 27. 9. 2027 (20:35 vyřazen)",
+        prices: { jun: 1090, jul: 1490, aug: 1440, sep: 1190 }
+      },
+      {
+        id: "ktw-dbv-w6",
+        airport: "KTW",
+        country: "HR",
+        destination: "Dubrovník",
+        region: "Jižní Dalmácie",
+        iata: "DBV",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 1035",
+        duration: "1 h 35 min",
+        tzShift: 0,
+        slots: [
+          { dep: "15:45", arr: "17:20", days: "Čt" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Sezónní linka 10. 6. – 23. 9. 2027 (Ne 06:15 vyřazen)",
+        prices: { jun: 1150, jul: 1550, aug: 1490, sep: 1240 }
+      },
+
+      // === KRAKOV (KRK) — CHORVATSKO (DUBROVNÍK) ===
+      {
+        id: "krk-dbv-fr",
+        airport: "KRK",
+        country: "HR",
+        destination: "Dubrovník",
+        region: "Jižní Dalmácie",
+        iata: "DBV",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 5917",
+        duration: "1 h 35 min",
+        tzShift: 0,
+        slots: [
+          { dep: "13:30", arr: "15:05", days: "So" },
+          { dep: "15:50", arr: "17:25", days: "Čt" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka (Po 05:55 a Út 22:50 vyřazeny)",
+        prices: { jun: 805, jul: 685, aug: 755, sep: 855 }
       }
     ];
 
@@ -1964,7 +2047,8 @@
     const COUNTRIES = [
       { code: "IT", label: "Jižní Itálie", badgeClass: "it", note: "Stejné časové pásmo" },
       { code: "GR", label: "Řecko", badgeClass: "gr", note: "Místní přílet +1 h" },
-      { code: "ES", label: "Španělsko", badgeClass: "es", note: "Pevnina 0 h · Kanárské o. −1 h" }
+      { code: "ES", label: "Španělsko", badgeClass: "es", note: "Pevnina 0 h · Kanárské o. −1 h" },
+      { code: "HR", label: "Chorvatsko", badgeClass: "hr", note: "Split & Dubrovník · 0 h posun" }
     ];
 
     const MONTHS = [
@@ -2149,6 +2233,24 @@
             </section>
           `;
           document.getElementById("switchToAllGr").addEventListener("click", () => {
+            setFilter("airport", "all");
+          });
+          document.getElementById("resetFilters").addEventListener("click", resetAllFilters);
+        } else if ((state.airport === "BRQ" || state.airport === "OSR") && state.country === "HR") {
+          const apLabel = state.airport === "BRQ" ? "Brna (BRQ)" : "Ostravy (OSR)";
+          container.innerHTML = `
+            <section class="empty-state" role="status">
+              <h2>Z ${apLabel} do Splitu ani Dubrovníku přímé linky nelétají</h2>
+              <p>
+                Pro léto 2027 nejsou z Brna ani Ostravy vypsány přímé pravidelné lety do Splitu (SPU) ani Dubrovníku (DBV). Přímé linky v okně 10:00–17:00 odlétají z Katowic (2) a Krakova (1).
+              </p>
+              <div class="empty-actions">
+                <button type="button" class="reset-btn" id="switchToAllHr">Zobrazit Chorvatsko ze všech letišť (3 linky)</button>
+                <button type="button" class="reset-btn secondary" id="resetFilters">Zobrazit vše</button>
+              </div>
+            </section>
+          `;
+          document.getElementById("switchToAllHr").addEventListener("click", () => {
             setFilter("airport", "all");
           });
           document.getElementById("resetFilters").addEventListener("click", resetAllFilters);

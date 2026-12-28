@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Přímé lety k moři 2027 | KTW &amp; KRK → Jižní Itálie &amp; Řecko</title>
-  <meta name="description" content="Přímé nízkonákladové lety (Ryanair, Wizz Air) z Katowic a Krakova do jižní Itálie a Řecka v červnu a září 2027. Pouze odlety 10:00–17:00, bez hlavních měst.">
+  <title>Přímé lety k moři 2027 | KTW &amp; KRK → Itálie, Řecko &amp; Španělsko</title>
+  <meta name="description" content="Přímé nízkonákladové lety (Ryanair, Wizz Air) z Katowic a Krakova do jižní Itálie, Řecka a Španělska v červnu, červenci, srpnu a září 2027. Pouze odlety 10:00–17:00, bez hlavních měst.">
   <meta name="theme-color" content="#0F2537">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Přímé lety k moři 2027 (KTW &amp; KRK)">
-  <meta property="og:description" content="22 přímých linek Ryanair a Wizz Air do jižní Itálie a Řecka v červnu a září 2027. Odlety striktně 10:00–17:00, bez Říma a Atén.">
+  <meta property="og:description" content="37 přímých linek Ryanair a Wizz Air do jižní Itálie, Řecka a Španělska (červen–září 2027). Odlety striktně 10:00–17:00, bez Říma, Atén a Madridu.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2537'/%3E%3Cpath d='M50 18L14 31l13 5 4 13 7-9 10 6 2-28z' fill='%23F4B942'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -28,6 +28,9 @@
       --greece: #0B63A8;
       --greece-bg: #EDF5FC;
       --greece-border: #C5DEF4;
+      --spain: #A85E08;
+      --spain-bg: #FEF6E6;
+      --spain-border: #F0D59B;
       --ryanair: #073590;
       --ryanair-accent: #F1C933;
       --ryanair-bg: #EEF3FC;
@@ -74,7 +77,7 @@
     .main,
     .footer-inner {
       width: 100%;
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -92,7 +95,7 @@
 
     .hero h1 {
       margin: 0;
-      font-size: clamp(23px, 5.8vw, 31px);
+      font-size: clamp(22px, 5.6vw, 31px);
       line-height: 1.18;
       font-weight: 780;
       letter-spacing: -0.02em;
@@ -102,7 +105,7 @@
       margin: 8px 0 0;
       font-size: 14px;
       color: rgba(255, 255, 255, 0.82);
-      max-width: 60ch;
+      max-width: 66ch;
     }
 
     .criteria-row {
@@ -214,6 +217,11 @@
       border-color: var(--greece);
     }
 
+    .pill-btn.country-es[aria-pressed="true"] {
+      background: var(--spain);
+      border-color: var(--spain);
+    }
+
     .pill-btn:focus-visible,
     .sort-select:focus-visible,
     .reset-btn:focus-visible,
@@ -271,7 +279,7 @@
 
     /* Airport & Country Sections */
     .airport-section {
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
     .airport-header {
@@ -319,7 +327,7 @@
     }
 
     .country-group {
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .country-group:last-child {
@@ -331,6 +339,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
     }
 
@@ -356,6 +365,12 @@
       color: var(--greece);
       background: var(--greece-bg);
       border: 1px solid var(--greece-border);
+    }
+
+    .country-badge.es {
+      color: var(--spain);
+      background: var(--spain-bg);
+      border: 1px solid var(--spain-border);
     }
 
     .country-note {
@@ -529,6 +544,11 @@
       border-radius: 999px;
     }
 
+    .tz-badge.minus {
+      color: var(--spain);
+      background: var(--spain-bg);
+    }
+
     .slots-list {
       display: flex;
       flex-direction: column;
@@ -573,11 +593,17 @@
     .card-bottom {
       margin-top: auto;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .card-bottom-main {
+      display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding-top: 2px;
     }
 
     .avail-wrap {
@@ -641,6 +667,52 @@
       font-size: 11.5px;
       color: var(--ink-muted);
       font-weight: 500;
+    }
+
+    .month-prices {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .month-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 4px;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .month-chip.is-active {
+      background: var(--price-bg);
+      border-color: #B4E2CC;
+    }
+
+    .month-chip-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+    }
+
+    .month-chip.is-active .month-chip-label {
+      color: var(--price);
+    }
+
+    .month-chip-val {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .month-chip.is-active .month-chip-val {
+      color: var(--price);
     }
 
     /* Empty State */
@@ -776,11 +848,11 @@
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
-        gap: 10px 18px;
+        gap: 9px 20px;
       }
 
       .filter-row {
-        overflow: visible;
+        gap: 7px;
       }
 
       .filter-label {
@@ -807,13 +879,13 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-kicker">Letní letový řád 2027 · Přímé lety</div>
-      <h1>Jižní Itálie &amp; Řecko 2027</h1>
+      <h1>Jižní Itálie, Řecko &amp; Španělsko 2027</h1>
       <p class="hero-sub">
         Přehled přímých nízkonákladových linek z Katowic (KTW) a Krakova (KRK) s denním odletem bez brzkého vstávání a nočních příletů.
       </p>
       <div class="criteria-row" aria-label="Kritéria výběru">
         <span class="criteria-pill">Odlet <strong>10:00–17:00</strong></span>
-        <span class="criteria-pill"><strong>Červen &amp; Září</strong> 2027</span>
+        <span class="criteria-pill"><strong>Červen – Září</strong> 2027</span>
         <span class="criteria-pill"><strong>Ryanair</strong> &amp; <strong>Wizz Air</strong></span>
         <span class="criteria-pill">Bez hlavních měst</span>
       </div>
@@ -838,6 +910,7 @@
             <button type="button" class="pill-btn" data-filter="country" data-value="all" aria-pressed="true">Vše</button>
             <button type="button" class="pill-btn country-it" data-filter="country" data-value="IT" aria-pressed="false">Itálie</button>
             <button type="button" class="pill-btn country-gr" data-filter="country" data-value="GR" aria-pressed="false">Řecko</button>
+            <button type="button" class="pill-btn country-es" data-filter="country" data-value="ES" aria-pressed="false">Španělsko</button>
           </div>
         </div>
 
@@ -846,6 +919,8 @@
           <div class="pill-group" role="group" aria-labelledby="lbl-month">
             <button type="button" class="pill-btn" data-filter="month" data-value="all" aria-pressed="true">Vše</button>
             <button type="button" class="pill-btn" data-filter="month" data-value="jun" aria-pressed="false">Červen</button>
+            <button type="button" class="pill-btn" data-filter="month" data-value="jul" aria-pressed="false">Červenec</button>
+            <button type="button" class="pill-btn" data-filter="month" data-value="aug" aria-pressed="false">Srpen</button>
             <button type="button" class="pill-btn" data-filter="month" data-value="sep" aria-pressed="false">Září</button>
           </div>
         </div>
@@ -869,15 +944,20 @@
     <div id="flightContainer"></div>
 
     <details class="excluded-box">
-      <summary>Vyřazené linky (mimo okno 10:00–17:00 nebo hlavní města)</summary>
+      <summary>Vyřazené linky (mimo okno 10:00–17:00, mimo léto nebo hlavní města)</summary>
       <ul class="excluded-list">
         <li><strong>KTW → Korfu (CFU)</strong>, Wizz Air (W6 1023) — odlet pouze v 05:45 (mimo okno 10:00–17:00).</li>
         <li><strong>KTW → Heraklion (HER)</strong>, Corendon (XR 3203) — odlet v 18:45 (mimo okno).</li>
         <li><strong>KTW → Alghero (AHO)</strong>, Ryanair — odlety 06:15 a 17:50–20:10 (vše mimo okno).</li>
         <li><strong>KTW → Katánie (CTA)</strong>, Wizz Air (W6 1151) — odlety 05:30 a 20:25 (v přehledu je pouze Ryanair FR 6373).</li>
-        <li><strong>KRK → Karpathos (AOK)</strong>, Ryanair (nová linka od 2. 6. 2027) — odlet v 08:20 (mimo okno).</li>
+        <li><strong>KTW → Fuerteventura (FUE)</strong>, Wizz Air — pouze zimní sezóna (přerušeno 26. 3. – 1. 11. 2027).</li>
+        <li><strong>KRK → Alicante (ALC)</strong>, Ryanair — letní odlety 05:45, 07:20, 09:45 a 17:20–19:30 (vše mimo okno).</li>
+        <li><strong>KRK → Palma de Mallorca (PMI)</strong>, Ryanair — letní odlety 07:05, 07:10 a 17:35–17:50 (mimo okno).</li>
+        <li><strong>KRK → Castellón (CDT)</strong>, <strong>Fuerteventura (FUE)</strong>, <strong>Gran Canaria (LPA)</strong>, <strong>Zaragoza (ZAZ)</strong>, Ryanair — letní odlety 05:50–07:30 (mimo okno).</li>
+        <li><strong>KRK → Bilbao (BIO)</strong>, Wizz Air — odlet v 06:15 (mimo okno).</li>
+        <li><strong>KRK → Karpathos (AOK)</strong>, Ryanair — nová linka od 2. 6. 2027, odlet v 08:20 (mimo okno).</li>
         <li><strong>KRK → Heraklion (HER)</strong> a <strong>Rhodos (RHO)</strong>, Wizz Air — odlety v 05:35 (mimo okno).</li>
-        <li><strong>Řím (FCO, CIA)</strong> a <strong>Atény (ATH)</strong> — vyřazeno jako hlavní města.</li>
+        <li><strong>Řím (FCO, CIA)</strong>, <strong>Atény (ATH)</strong> a <strong>Madrid (MAD)</strong> — vyřazeno jako hlavní města.</li>
       </ul>
     </details>
   </main>
@@ -885,7 +965,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <p><span class="footer-strong">Datum vyhledání dat:</span> 28. prosince 2026 (zdroje: OAG / letové řády dopravců Ryanair a Wizz Air pro léto 2027, přehled linek Katowice Airport a Kraków Airport).</p>
-      <p><span class="footer-strong">Upozornění k letovým řádům 2027:</span> Uvedené časy odletů a příletů pro rok 2027 jsou v místním čase (Řecko má v létě posun +1 hodinu oproti ČR/PL) a <strong>mohou se měnit podle konkrétního dne v týdnu</strong> i průběžných úprav letového řádu dopravci. Zobrazeny jsou pouze frekvence splňující okno 10:00–17:00.</p>
+      <p><span class="footer-strong">Upozornění k letovým řádům 2027:</span> Uvedené časy odletů a příletů pro rok 2027 jsou v místním čase (Řecko má v létě posun +1 hodinu, Kanárské ostrovy −1 hodinu oproti ČR/PL) a <strong>mohou se měnit podle konkrétního dne v týdnu</strong> i průběžných úprav letového řádu dopravci. Zobrazeny jsou pouze frekvence splňující okno 10:00–17:00.</p>
       <p><span class="footer-strong">Orientační ceny:</span> Jednosměrný základní tarif (malé příruční zavazadlo) přepočtený z ceníků dopravců kurzem 1 PLN ≈ 5,52 Kč ke dni 28. 12. 2026. Ceny jsou dynamické a liší se podle obsazenosti konkrétního termínu.</p>
     </div>
   </footer>
@@ -909,11 +989,10 @@
           { dep: "13:10", arr: "15:05", days: "Po" },
           { dep: "14:15", arr: "16:10", days: "Pá" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Sezónní linka 29. 3. – 30. 10. 2027",
-        priceJun: 890,
-        priceSep: 1160
+        prices: { jun: 900, jul: 1170, aug: 925, sep: 1120 }
       },
       {
         id: "ktw-bds-w6",
@@ -930,11 +1009,10 @@
         slots: [
           { dep: "11:20", arr: "13:20", days: "St" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Sezónní linka 28. 3. – 27. 10. 2027",
-        priceJun: 1710,
-        priceSep: 1710
+        prices: { jun: 1710, jul: 1990, aug: 1930, sep: 1710 }
       },
       {
         id: "ktw-cta-fr",
@@ -954,11 +1032,10 @@
           { dep: "14:15", arr: "16:45", days: "Čt" },
           { dep: "15:35", arr: "18:05", days: "Pá" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
-        priceJun: 1130,
-        priceSep: 1330
+        prices: { jun: 1195, jul: 1245, aug: 1025, sep: 1145 }
       },
       {
         id: "ktw-suf-fr",
@@ -977,11 +1054,10 @@
           { dep: "14:00", arr: "16:15", days: "So" },
           { dep: "16:10", arr: "18:25", days: "Pá" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Sezónní linka 29. 3. – 30. 10. 2027",
-        priceJun: 1130,
-        priceSep: 1230
+        prices: { jun: 1050, jul: 1405, aug: 1060, sep: 1195 }
       },
       {
         id: "ktw-suf-w6",
@@ -998,11 +1074,10 @@
         slots: [
           { dep: "10:05", arr: "12:15", days: "Út, Čt, So" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Letní provoz 8. 6. – 25. 9. 2027",
-        priceJun: 1260,
-        priceSep: 1260
+        prices: { jun: 1260, jul: 1540, aug: 1490, sep: 1260 }
       },
       {
         id: "ktw-nap-fr",
@@ -1019,11 +1094,10 @@
         slots: [
           { dep: "12:50", arr: "14:55", days: "Vybrané dny" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
-        priceJun: 790,
-        priceSep: 1450
+        prices: { jun: 975, jul: 1220, aug: 950, sep: 1315 }
       },
       {
         id: "ktw-nap-w6",
@@ -1041,11 +1115,10 @@
           { dep: "11:55", arr: "14:00", days: "Pá" },
           { dep: "12:10", arr: "14:15", days: "Po" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
-        priceJun: 1260,
-        priceSep: 1390
+        prices: { jun: 1260, jul: 1590, aug: 1490, sep: 1390 }
       },
       {
         id: "ktw-reg-fr",
@@ -1063,11 +1136,10 @@
           { dep: "12:25", arr: "14:45", days: "Ne" },
           { dep: "12:35", arr: "14:55", days: "Čt" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Sezónní linka 28. 3. – 28. 10. 2027",
-        priceJun: 1085,
-        priceSep: 1380
+        prices: { jun: 1010, jul: 1330, aug: 1155, sep: 1305 }
       },
       {
         id: "ktw-tps-fr",
@@ -1084,11 +1156,133 @@
         slots: [
           { dep: "12:55", arr: "15:25", days: "So" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Sezónní linka 30. 3. – 30. 10. 2027",
-        priceJun: 1060,
-        priceSep: 1160
+        prices: { jun: 1025, jul: 1515, aug: 855, sep: 1320 }
+      },
+
+      // === KATOWICE (KTW) — ŠPANĚLSKO ===
+      {
+        id: "ktw-alc-fr",
+        airport: "KTW",
+        country: "ES",
+        destination: "Alicante",
+        region: "Costa Blanca",
+        iata: "ALC",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 3596",
+        duration: "3 h 20 min",
+        tzShift: 0,
+        slots: [
+          { dep: "14:45", arr: "18:05", days: "Čt" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 925, jul: 1900, aug: 1730, sep: 1585 }
+      },
+      {
+        id: "ktw-alc-w6",
+        airport: "KTW",
+        country: "ES",
+        destination: "Alicante",
+        region: "Costa Blanca",
+        iata: "ALC",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 1079",
+        duration: "3 h 25 min",
+        tzShift: 0,
+        slots: [
+          { dep: "15:45", arr: "19:10", days: "St" },
+          { dep: "16:45", arr: "20:10", days: "Po, Pá" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1540, jul: 2040, aug: 1990, sep: 1650 }
+      },
+      {
+        id: "ktw-bcn-w6",
+        airport: "KTW",
+        country: "ES",
+        destination: "Barcelona",
+        region: "Katalánsko",
+        iata: "BCN",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 1175",
+        duration: "2 h 50 min",
+        tzShift: 0,
+        slots: [
+          { dep: "12:30", arr: "15:20", days: "Út, Čt, So, Ne" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1380, jul: 1650, aug: 1600, sep: 1430 }
+      },
+      {
+        id: "ktw-agp-fr",
+        airport: "KTW",
+        country: "ES",
+        destination: "Málaga",
+        region: "Costa del Sol · Andalusie",
+        iata: "AGP",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 7012",
+        duration: "3 h 50 min",
+        tzShift: 0,
+        slots: [
+          { dep: "14:10", arr: "18:00", days: "So" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1510, jul: 1760, aug: 1585, sep: 1735 }
+      },
+      {
+        id: "ktw-agp-w6",
+        airport: "KTW",
+        country: "ES",
+        destination: "Málaga",
+        region: "Costa del Sol · Andalusie",
+        iata: "AGP",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 1073",
+        duration: "3 h 55 min",
+        tzShift: 0,
+        slots: [
+          { dep: "16:00", arr: "19:55", days: "So" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1820, jul: 2150, aug: 2040, sep: 1870 }
+      },
+      {
+        id: "ktw-tfs-w6",
+        airport: "KTW",
+        country: "ES",
+        destination: "Tenerife – jih",
+        region: "Kanárské ostrovy",
+        iata: "TFS",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 1081",
+        duration: "5 h 45 min",
+        tzShift: -1,
+        slots: [
+          { dep: "13:20", arr: "18:05", days: "Po–Pá, Ne" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 2380, jul: 2890, aug: 2760, sep: 2490 }
       },
 
       // === KRAKOV (KRK) — JIŽNÍ ITÁLIE ===
@@ -1109,11 +1303,10 @@
           { dep: "12:50", arr: "14:40", days: "Ne" },
           { dep: "13:05", arr: "14:55", days: "Čt" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
-        priceJun: 940,
-        priceSep: 1090
+        prices: { jun: 975, jul: 830, aug: 830, sep: 1170 }
       },
       {
         id: "krk-cag-fr",
@@ -1131,11 +1324,10 @@
           { dep: "12:40", arr: "15:05", days: "Út" },
           { dep: "14:20", arr: "16:45", days: "Pá" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
-        priceJun: 1525,
-        priceSep: 1525
+        prices: { jun: 1525, jul: 1645, aug: 1280, sep: 1525 }
       },
       {
         id: "krk-cta-fr",
@@ -1153,11 +1345,10 @@
           { dep: "11:30", arr: "14:00", days: "Vybrané dny" },
           { dep: "13:25", arr: "15:55", days: "Vybrané dny" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
-        priceJun: 1120,
-        priceSep: 1370
+        prices: { jun: 1120, jul: 925, aug: 1170, sep: 1370 }
       },
       {
         id: "krk-suf-fr",
@@ -1175,11 +1366,10 @@
           { dep: "11:20", arr: "13:35", days: "Pá" },
           { dep: "12:15", arr: "14:30", days: "Út" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
-        priceJun: 1630,
-        priceSep: 1680
+        prices: { jun: 1630, jul: 1520, aug: 1205, sep: 1680 }
       },
       {
         id: "krk-nap-fr",
@@ -1197,11 +1387,10 @@
           { dep: "10:25", arr: "12:25", days: "Út" },
           { dep: "11:20", arr: "13:20", days: "Vybrané termíny" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
-        priceJun: 1500,
-        priceSep: 1835
+        prices: { jun: 1660, jul: 1565, aug: 1390, sep: 1835 }
       },
       {
         id: "krk-olb-fr",
@@ -1219,11 +1408,10 @@
           { dep: "12:10", arr: "14:25", days: "So" },
           { dep: "12:55", arr: "15:10", days: "Čt" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Sezónní linka březen–říjen 2027",
-        priceJun: 2140,
-        priceSep: 1895
+        prices: { jun: 1690, jul: 1855, aug: 1735, sep: 1610 }
       },
       {
         id: "krk-pmo-fr",
@@ -1244,11 +1432,10 @@
           { dep: "14:50", arr: "17:10", days: "So" },
           { dep: "15:55", arr: "18:15", days: "Ne" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
-        priceJun: 1450,
-        priceSep: 1595
+        prices: { jun: 1450, jul: 1480, aug: 1485, sep: 1595 }
       },
       {
         id: "krk-psr-fr",
@@ -1265,11 +1452,10 @@
         slots: [
           { dep: "15:20", arr: "17:05", days: "St" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
-        priceJun: 910,
-        priceSep: 1010
+        prices: { jun: 910, jul: 785, aug: 1035, sep: 1010 }
       },
 
       // === KRAKOV (KRK) — ŘECKO ===
@@ -1290,11 +1476,10 @@
           { dep: "12:00", arr: "15:35", days: "Ne" },
           { dep: "13:35", arr: "17:10", days: "St" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Sezónní linka březen–říjen 2027",
-        priceJun: 1930,
-        priceSep: 1830
+        prices: { jun: 1930, jul: 2455, aug: 1695, sep: 1830 }
       },
       {
         id: "krk-cfu-fr",
@@ -1312,11 +1497,10 @@
           { dep: "12:30", arr: "15:30", days: "Vybrané dny" },
           { dep: "12:35", arr: "15:35", days: "Vybrané dny" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Sezónní linka březen–říjen 2027",
-        priceJun: 1485,
-        priceSep: 1270
+        prices: { jun: 1485, jul: 1590, aug: 1270, sep: 1270 }
       },
       {
         id: "krk-rho-fr",
@@ -1336,11 +1520,10 @@
           { dep: "12:15", arr: "15:55", days: "So" },
           { dep: "16:15", arr: "19:55", days: "Čt" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Sezónní linka březen–říjen 2027",
-        priceJun: 1365,
-        priceSep: 1315
+        prices: { jun: 1365, jul: 1415, aug: 1290, sep: 1315 }
       },
       {
         id: "krk-jtr-fr",
@@ -1358,11 +1541,10 @@
           { dep: "11:15", arr: "14:45", days: "Vybrané dny" },
           { dep: "11:25", arr: "14:55", days: "Vybrané dny" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Letní sezóna červen–září 2027",
-        priceJun: 2395,
-        priceSep: 1855
+        prices: { jun: 2390, jul: 2220, aug: 2095, sep: 1855 }
       },
       {
         id: "krk-skg-fr",
@@ -1379,11 +1561,202 @@
         slots: [
           { dep: "12:20", arr: "15:20", days: "Vybrané dny" }
         ],
-        months: ["jun", "sep"],
-        availabilityLabel: "Červen i září",
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
         seasonNote: "Celoroční linka",
-        priceJun: 685,
-        priceSep: 1025
+        prices: { jun: 685, jul: 1090, aug: 1150, sep: 1025 }
+      },
+
+      // === KRAKOV (KRK) — ŠPANĚLSKO ===
+      {
+        id: "krk-bcn-fr",
+        airport: "KRK",
+        country: "ES",
+        destination: "Barcelona",
+        region: "Katalánsko",
+        iata: "BCN",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 3036 / 3050",
+        duration: "2 h 45 min",
+        tzShift: 0,
+        slots: [
+          { dep: "10:45", arr: "13:30", days: "Út" },
+          { dep: "16:45", arr: "19:30", days: "Ne" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1275, jul: 1025, aug: 1130, sep: 1425 }
+      },
+      {
+        id: "krk-bcn-w6",
+        airport: "KRK",
+        country: "ES",
+        destination: "Barcelona",
+        region: "Katalánsko",
+        iata: "BCN",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 1977",
+        duration: "2 h 50 min",
+        tzShift: 0,
+        slots: [
+          { dep: "16:30", arr: "19:20", days: "Po, St, Pá, Ne" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1320, jul: 1540, aug: 1490, sep: 1380 }
+      },
+      {
+        id: "krk-gro-fr",
+        airport: "KRK",
+        country: "ES",
+        destination: "Girona",
+        region: "Costa Brava · Katalánsko",
+        iata: "GRO",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 8672",
+        duration: "2 h 35 min",
+        tzShift: 0,
+        slots: [
+          { dep: "13:00", arr: "15:35", days: "Út" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Sezónní linka březen–říjen 2027",
+        prices: { jun: 1175, jul: 1445, aug: 1315, sep: 1635 }
+      },
+      {
+        id: "krk-agp-fr",
+        airport: "KRK",
+        country: "ES",
+        destination: "Málaga",
+        region: "Costa del Sol · Andalusie",
+        iata: "AGP",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 2589 / 5430",
+        duration: "3 h 45 min",
+        tzShift: 0,
+        slots: [
+          { dep: "10:55", arr: "14:40", days: "Po" },
+          { dep: "12:25", arr: "16:10", days: "Út" },
+          { dep: "15:45", arr: "19:30", days: "St" },
+          { dep: "16:20", arr: "20:05", days: "Ne" },
+          { dep: "16:40", arr: "20:25", days: "So" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1495, jul: 1890, aug: 1635, sep: 1955 }
+      },
+      {
+        id: "krk-agp-w6",
+        airport: "KRK",
+        country: "ES",
+        destination: "Málaga",
+        region: "Costa del Sol · Andalusie",
+        iata: "AGP",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 2073",
+        duration: "3 h 50 min",
+        tzShift: 0,
+        slots: [
+          { dep: "14:55", arr: "18:50", days: "Po, Pá" },
+          { dep: "15:00", arr: "19:00", days: "Čt" },
+          { dep: "15:10", arr: "18:55", days: "Ne" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1650, jul: 2040, aug: 1890, sep: 1760 }
+      },
+      {
+        id: "krk-svq-fr",
+        airport: "KRK",
+        country: "ES",
+        destination: "Sevilla",
+        region: "Andalusie",
+        iata: "SVQ",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 1313",
+        duration: "3 h 45 min",
+        tzShift: 0,
+        slots: [
+          { dep: "17:00", arr: "20:45", days: "So" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1435, jul: 2000, aug: 2075, sep: 2225 }
+      },
+      {
+        id: "krk-tfs-fr",
+        airport: "KRK",
+        country: "ES",
+        destination: "Tenerife – jih",
+        region: "Kanárské ostrovy",
+        iata: "TFS",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 2655",
+        duration: "5 h 40 min",
+        tzShift: -1,
+        slots: [
+          { dep: "13:25", arr: "18:05", days: "So" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 2745, jul: 3985, aug: 3330, sep: 3445 }
+      },
+      {
+        id: "krk-vlc-fr",
+        airport: "KRK",
+        country: "ES",
+        destination: "Valencie",
+        region: "Costa del Azahar",
+        iata: "VLC",
+        carrier: "Ryanair",
+        carrierCode: "ryanair",
+        flightNo: "FR 2229",
+        duration: "3 h 10 min",
+        tzShift: 0,
+        slots: [
+          { dep: "16:05", arr: "19:15", days: "Pá" },
+          { dep: "16:25", arr: "19:35", days: "Ne" },
+          { dep: "17:00", arr: "20:10", days: "Čt" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1220, jul: 1805, aug: 1635, sep: 1735 }
+      },
+      {
+        id: "krk-vlc-w6",
+        airport: "KRK",
+        country: "ES",
+        destination: "Valencie",
+        region: "Costa del Azahar",
+        iata: "VLC",
+        carrier: "Wizz Air",
+        carrierCode: "wizz",
+        flightNo: "W6 2079",
+        duration: "3 h 10 min",
+        tzShift: 0,
+        slots: [
+          { dep: "15:05", arr: "18:15", days: "So" },
+          { dep: "16:30", arr: "19:40", days: "Út, Ne" }
+        ],
+        months: ["jun", "jul", "aug", "sep"],
+        availabilityLabel: "Červen – Září",
+        seasonNote: "Celoroční linka",
+        prices: { jun: 1390, jul: 1760, aug: 1650, sep: 1490 }
       }
     ];
 
@@ -1394,7 +1767,15 @@
 
     const COUNTRIES = [
       { code: "IT", label: "Jižní Itálie", badgeClass: "it", note: "Stejné časové pásmo" },
-      { code: "GR", label: "Řecko", badgeClass: "gr", note: "Místní přílet +1 h" }
+      { code: "GR", label: "Řecko", badgeClass: "gr", note: "Místní přílet +1 h" },
+      { code: "ES", label: "Španělsko", badgeClass: "es", note: "Pevnina 0 h · Kanárské o. −1 h" }
+    ];
+
+    const MONTHS = [
+      { key: "jun", short: "Čvn", label: "Červen", genitive: "červen" },
+      { key: "jul", short: "Čvc", label: "Červenec", genitive: "červenec" },
+      { key: "aug", short: "Srp", label: "Srpen", genitive: "srpen" },
+      { key: "sep", short: "Zář", label: "Září", genitive: "září" }
     ];
 
     const state = {
@@ -1413,10 +1794,15 @@
       return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + "\u00A0Kč";
     }
 
+    function formatNum(amount) {
+      return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+    }
+
     function getActivePrice(flight) {
-      if (state.month === "jun") return flight.priceJun;
-      if (state.month === "sep") return flight.priceSep;
-      return Math.min(flight.priceJun, flight.priceSep);
+      if (state.month !== "all" && flight.prices[state.month] != null) {
+        return flight.prices[state.month];
+      }
+      return Math.min(...Object.values(flight.prices));
     }
 
     function getEarliestMinutes(flight) {
@@ -1440,22 +1826,15 @@
 
     function renderCard(flight) {
       const activePrice = getActivePrice(flight);
-      let priceDetail = "";
-      if (state.month === "jun") {
-        priceDetail = "Orientačně červen 2027 (1 směr)";
-      } else if (state.month === "sep") {
-        priceDetail = "Orientačně září 2027 (1 směr)";
-      } else if (flight.priceJun === flight.priceSep) {
-        priceDetail = "Červen i září cca stejně (1 směr)";
-      } else {
-        priceDetail = `Červen ~${formatCzk(flight.priceJun)} · Září ~${formatCzk(flight.priceSep)}`;
-      }
+      const selectedMonthObj = MONTHS.find(m => m.key === state.month);
 
-      const monthText = state.month === "jun"
-        ? "Červen 2027"
-        : state.month === "sep"
-          ? "Září 2027"
-          : flight.availabilityLabel;
+      const priceDetail = selectedMonthObj
+        ? `Orientačně ${selectedMonthObj.genitive} 2027 (1 směr)`
+        : "Nejnižší jednosměrný tarif (Čvn–Zář)";
+
+      const monthText = selectedMonthObj
+        ? `${selectedMonthObj.label} 2027`
+        : flight.availabilityLabel;
 
       const slotsHtml = flight.slots.map(slot => `
         <div class="slot-item">
@@ -1468,9 +1847,23 @@
         </div>
       `).join("");
 
-      const tzHtml = flight.tzShift > 0
-        ? `<span class="tz-badge">+${flight.tzShift} h posun</span>`
-        : "";
+      let tzHtml = "";
+      if (flight.tzShift > 0) {
+        tzHtml = `<span class="tz-badge">+${flight.tzShift} h posun</span>`;
+      } else if (flight.tzShift < 0) {
+        tzHtml = `<span class="tz-badge minus">−${Math.abs(flight.tzShift)} h posun</span>`;
+      }
+
+      const monthPricesHtml = MONTHS.map(m => {
+        const val = flight.prices[m.key];
+        const isActive = state.month === m.key;
+        return `
+          <div class="month-chip${isActive ? " is-active" : ""}">
+            <span class="month-chip-label">${m.short}</span>
+            <span class="month-chip-val">${val != null ? formatNum(val) + "\u00A0Kč" : "—"}</span>
+          </div>
+        `;
+      }).join("");
 
       return `
         <article class="flight-card">
@@ -1499,16 +1892,21 @@
           </div>
 
           <div class="card-bottom">
-            <div class="avail-wrap">
-              <span class="avail-pill"><span class="avail-dot" aria-hidden="true"></span>${escapeHtml(monthText)}</span>
-              <span class="season-note">${escapeHtml(flight.seasonNote)}</span>
-            </div>
-            <div class="price-wrap">
-              <div class="price-main">
-                <span class="price-prefix">od</span>
-                <span>${formatCzk(activePrice)}</span>
+            <div class="card-bottom-main">
+              <div class="avail-wrap">
+                <span class="avail-pill"><span class="avail-dot" aria-hidden="true"></span>${escapeHtml(monthText)}</span>
+                <span class="season-note">${escapeHtml(flight.seasonNote)}</span>
               </div>
-              <div class="price-detail">${priceDetail}</div>
+              <div class="price-wrap">
+                <div class="price-main">
+                  <span class="price-prefix">od</span>
+                  <span>${formatCzk(activePrice)}</span>
+                </div>
+                <div class="price-detail">${priceDetail}</div>
+              </div>
+            </div>
+            <div class="month-prices" aria-label="Orientační ceny po měsících">
+              ${monthPricesHtml}
             </div>
           </div>
         </article>
@@ -1535,11 +1933,8 @@
         return a.destination.localeCompare(b.destination, "cs");
       });
 
-      const monthNote = state.month === "jun"
-        ? " · ceny pro červen"
-        : state.month === "sep"
-          ? " · ceny pro září"
-          : "";
+      const selectedMonthObj = MONTHS.find(m => m.key === state.month);
+      const monthNote = selectedMonthObj ? ` · ceny pro ${selectedMonthObj.genitive}` : "";
       resultsCount.innerHTML = `Zobrazeno <strong>${pluralizeLinks(sorted.length)}</strong> z ${FLIGHTS.length}${monthNote}`;
 
       if (sorted.length === 0) {
@@ -1646,7 +2041,6 @@
       render();
     });
 
-    // Subtle elevation when filter bar becomes sticky
     window.addEventListener("scroll", () => {
       filterBar.classList.toggle("is-stuck", window.scrollY > 120);
     }, { passive: true });
